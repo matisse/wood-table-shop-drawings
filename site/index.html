@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Shop Drawings</title>
+<meta name="description" content="Generate a dimensioned shop drawing set for a wood dining table.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#viewer">Skip to drawings</a>
+<header class="bar">
+  <h1>Table Shop Drawings</h1>
+  <div class="actions">
+    <button class="quiet" id="saveSetup" type="button">Save setup</button>
+    <button class="quiet" id="openSetup" type="button">Open setup</button>
+    <input type="file" id="setupFile" accept=".json,application/json" hidden aria-label="Setup file">
+    <button id="csv" type="button">Cut list CSV</button>
+    <button id="dxf" type="button">DXF</button>
+    <button class="primary" id="pdf" type="button">Download PDF set</button>
+  </div>
+</header>
+<div class="layout">
+  <form id="form" aria-label="Table dimensions" novalidate></form>
+  <main id="viewer">
+    <div class="tools">
+      <nav id="tabs" aria-label="Sheets"></nav>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zout" aria-label="Zoom out">−</button>
+        <button type="button" id="zfit" aria-live="polite">Fit</button>
+        <button type="button" id="zin" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <div id="stage" tabindex="0" aria-label="Drawing sheet"><div id="paper"></div></div>
+  </main>
+</div>
+<script src="vendor/fonts.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="model.js"></script>
+<script src="draw.js"></script>
+<script src="sheets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
