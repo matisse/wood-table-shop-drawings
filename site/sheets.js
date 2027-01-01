@@ -6,6 +6,7 @@
   const TITLES = ['Overview and notes', 'General assembly', 'Table top', 'Legs', 'Aprons', 'Joinery details', 'Cut list and sequence'], BBT = 'Breadboard ends';
   const titles = m => m.bb ? [...TITLES, BBT] : TITLES;
 
+  const CREDIT = 'Generated using https://github.com/matisse/wood-table-shop-drawings/';
   function frame(sh, m, i, scale) {
     sh.cur = null;
     const R = (x, y, w, h, o) => sh.line([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { close: 1, ...o });
@@ -21,7 +22,8 @@
     cell(12.1, 'REV', m.rev || '—', { w: .6 });
     cell(12.7, 'SHEET', `${i + 1} OF ${titles(m).length}`, { w: 1.05 });
     sh.line([[13.75, y], [13.75, 10.65]], THIN);
-    ['UNLESS NOTED: DIMENSIONS IN INCHES, FINISHED', 'SIZES ±1/32", JOINERY ±1/64". WORK FROM', 'WRITTEN DIMENSIONS. DO NOT SCALE THE PRINT.'].forEach((t, j) => sh.text(13.84, y + .2 + j * .17, t, { size: .1 }));
+    ['UNLESS NOTED: DIMENSIONS IN INCHES, FINISHED', 'SIZES ±1/32", JOINERY ±1/64". WORK FROM', 'WRITTEN DIMENSIONS. DO NOT SCALE THE PRINT.'].forEach((t, j) => sh.text(13.84, y + .17 + j * .155, t, { size: .1 }));
+    sh.text(13.84, y + .66, CREDIT, { size: .085 });
   }
 
   /* ---------- isometric ---------- */
